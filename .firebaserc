@@ -1,5 +1,18 @@
 {
   "projects": {
     "default": "fullyhacks-2027"
-  }
+  },
+  "targets": {
+    "fullyhacks-2027": {
+      "hosting": {
+        "development": [
+          "fullyhacks-2027"
+        ],
+        "production": [
+          "fullyhacks-2027-prod"
+        ]
+      }
+    }
+  },
+  "etags": {}
 }
