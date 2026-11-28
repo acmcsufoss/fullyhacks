@@ -2,10 +2,10 @@ import { useEffect, useState } from "react";
 import { addDoc, collection, serverTimestamp } from "firebase/firestore";
 import { db } from "../../firebase";
 import {
-    isValidEmail,
-    INPUT_ERROR_CLASS,
-    INPUT_CLASS,
-    INPUT_STYLE
+  isValidEmail,
+  INPUT_ERROR_CLASS,
+  INPUT_CLASS,
+  INPUT_STYLE,
 } from "../../data/formConstants";
 import FullyHacksLogo from "../../assets/FullyHacksLogo.svg";
 import Background from "../../assets/ApplicationPage/Background.svg";
@@ -13,7 +13,6 @@ import Background from "../../assets/ApplicationPage/Background.svg";
 const STORAGE_KEY = "fullyhacks-interest-form-response";
 
 export function InterestForm() {
-
   const [form, setForm] = useState(() => {
     const defaults = {
       firstName: "",
@@ -26,7 +25,7 @@ export function InterestForm() {
         const parsed = JSON.parse(saved);
         return { ...defaults, ...parsed.form };
       }
-    //   eslint-disable-next-line no-empty
+      //   eslint-disable-next-line no-empty
     } catch {}
     return defaults;
   });
@@ -40,7 +39,7 @@ export function InterestForm() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({ form }));
       // eslint-disable-next-line no-empty
     } catch {}
-    }, [form]);
+  }, [form]);
 
   const updateField = (field: string, value: string | boolean) => {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -78,15 +77,13 @@ export function InterestForm() {
     setIsSubmitting(true);
 
     try {
-      await addDoc(collection(db, "interestFormResponses"),
-      {
+      await addDoc(collection(db, "interestFormResponses"), {
         ...form,
-        createdAt: serverTimestamp()
+        createdAt: serverTimestamp(),
       });
 
       localStorage.removeItem(STORAGE_KEY);
       setIsSubmitted(true);
-
     } catch (err) {
       console.error("Failed to submit application:", err);
       alert("Something went wrong submitting your application. Please try again.");
@@ -175,10 +172,10 @@ export function InterestForm() {
 
         {isSubmitted && (
           <p className="text-center font-baloo text-xl text-[#EFEFEF]">
-            Thanks for expressing interest! We’ll reach out when applications for FullyHacks 2027 open.
+            Thanks for expressing interest! We’ll reach out when applications for FullyHacks 2027
+            open.
           </p>
         )}
-
       </form>
 
       <img

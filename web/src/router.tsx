@@ -11,10 +11,8 @@ import { features } from "./config/features";
 const router = createBrowserRouter([
   {
     path: "*",
-    element: features.fullWebsite
-      ? <LandingPage />
-      : <InterestForm />,
-    errorElement: <ErrorPage />
+    element: features.fullWebsite ? <LandingPage /> : <InterestForm />,
+    errorElement: <ErrorPage />,
   },
 
   ...(features.fullWebsite
