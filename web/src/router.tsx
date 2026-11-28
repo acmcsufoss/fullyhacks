@@ -6,19 +6,18 @@ import { ApplyPage } from "./pages/Apply/ApplyPage";
 import { ApplicationPage } from "./pages/Application/ApplicationPage";
 import { ErrorPage } from "./pages/Error/ErrorPage";
 import { InterestForm } from "./pages/InterestForm/InterestForm";
-
-const isDevSite = window.location.hostname === "dev.fullyhacks.com";
+import { features } from "./config/features";
 
 const router = createBrowserRouter([
   {
     path: "*",
-    element: isDevSite
+    element: features.fullWebsite
       ? <LandingPage />
       : <InterestForm />,
     errorElement: <ErrorPage />
   },
 
-  ...(isDevSite
+  ...(features.fullWebsite
     ? [
         { path: "/profile", element: <PortalPage /> },
         { path: "/admin", element: <AdminPage /> },
