@@ -5,12 +5,16 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "npm run build:production",
+    "build:production": "tsc -b && vite build --mode production",
+    "build:development": "tsc -b && vite build --mode development",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
-    "preview": "vite preview"
+    "preview": "npm run preview:production",
+    "preview:production": "vite preview --mode production",
+    "preview:development": "vite preview --mode development"
   },
   "dependencies": {
     "@fortawesome/fontawesome-svg-core": "^7.3.1",

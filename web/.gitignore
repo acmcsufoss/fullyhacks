@@ -10,6 +10,9 @@ node_modules
 dist
 dist-ssr
 *.local
+!.env.example
+!.env.production
+!.env.development
 
 .vscode/*
 !.vscode/extensions.json
