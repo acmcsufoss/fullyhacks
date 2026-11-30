@@ -42,6 +42,22 @@ service cloud.firestore {
         'isAdult', 'agreeTerms', 'mlhCodeOfConduct', 'mlhPrivacy', 'mlhEmails'
       ];
     }
+    
+    // interest form: anyone can sign up, nobody can read back (admins use console)
+    match /interestFormResponses/{responseId} {
+      allow create: if request.resource.data.keys().hasOnly(['firstName', 'lastName', 'email', 'createdAt'])
+        && request.resource.data.keys().hasAll(['firstName', 'lastName', 'email', 'createdAt'])
+        && request.resource.data.firstName is string
+        && request.resource.data.firstName.size() > 0
+        && request.resource.data.firstName.size() <= 100
+        && request.resource.data.lastName is string
+        && request.resource.data.lastName.size() > 0
+        && request.resource.data.lastName.size() <= 100
+        && request.resource.data.email is string
+        && request.resource.data.email.matches('.+@.+[.].+')
+        && request.resource.data.createdAt == request.time;
+      allow read, update, delete: if false;
+    }
 
     match /applications/{uid} {
       allow get: if signedIn()
