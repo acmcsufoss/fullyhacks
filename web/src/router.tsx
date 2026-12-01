@@ -17,10 +17,26 @@ const router = createBrowserRouter([
 
   ...(features.fullWebsite
     ? [
-        { path: "/profile", element: <PortalPage /> },
-        { path: "/admin", element: <AdminPage /> },
-        { path: "/apply", element: <ApplyPage /> },
-        { path: "/application", element: <ApplicationPage /> },
+        {
+          path: "/profile",
+          element: <PortalPage />,
+          errorElement: <ErrorPage />,
+        },
+        {
+          path: "/admin",
+          element: <AdminPage />,
+          errorElement: <ErrorPage />,
+        },
+        {
+          path: "/apply",
+          element: <ApplyPage />,
+          errorElement: <ErrorPage />,
+        },
+        {
+          path: "/application",
+          element: <ApplicationPage />,
+          errorElement: <ErrorPage />,
+        },
       ]
     : []),
 
