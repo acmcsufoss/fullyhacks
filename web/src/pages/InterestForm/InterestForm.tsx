@@ -72,6 +72,8 @@ export function InterestForm() {
   const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
 
+    if (isSubmitting || isSubmitted) return;
+
     if (!validate()) return;
 
     setIsSubmitting(true);
@@ -104,79 +106,87 @@ export function InterestForm() {
         </h1>
       </div>
 
-      <form
-        onSubmit={handleSubmit}
-        className="w-full max-w-5xl z-1 flex flex-col gap-5 md:gap-6 px-4 md:px-6 py-6 md:py-10"
-        noValidate
-      >
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
-          <div className="flex flex-col gap-2">
-            <label htmlFor="application-firstName" className="font-baloo text-xl text-[#EFEFEF]">
-              First Name
-            </label>
-            <input
-              id="application-firstName"
-              type="text"
-              value={form.firstName}
-              onChange={(e) => updateField("firstName", e.target.value)}
-              placeholder="John"
-              className={errors.firstName ? INPUT_ERROR_CLASS : INPUT_CLASS}
-              style={INPUT_STYLE}
-            />
-            {errors.firstName && (
-              <span className="font-baloo text-sm text-red-400">{errors.firstName}</span>
-            )}
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <label htmlFor="application-lastName" className="font-baloo text-xl text-[#EFEFEF]">
-              Last Name
-            </label>
-            <input
-              id="application-lastName"
-              type="text"
-              value={form.lastName}
-              onChange={(e) => updateField("lastName", e.target.value)}
-              placeholder="Doe"
-              className={errors.lastName ? INPUT_ERROR_CLASS : INPUT_CLASS}
-              style={INPUT_STYLE}
-            />
-            {errors.lastName && (
-              <span className="font-baloo text-sm text-red-400">{errors.lastName}</span>
-            )}
-          </div>
-        </div>
-        <div className="flex flex-col gap-2">
-          <label htmlFor="application-email" className="font-baloo text-xl text-[#EFEFEF]">
-            Email
-          </label>
-          <input
-            id="application-email"
-            type="email"
-            value={form.email}
-            onChange={(e) => updateField("email", e.target.value.toLowerCase().trim())}
-            placeholder="johndoe@gmail.com"
-            className={errors.email ? INPUT_ERROR_CLASS : INPUT_CLASS}
-            style={INPUT_STYLE}
-          />
-          {errors.email && <span className="font-baloo text-sm text-red-400">{errors.email}</span>}
-        </div>
-
-        <button
-          type="submit"
-          disabled={isSubmitting}
-          className="mt-6 mx-auto px-10 md:px-16 py-3 md:py-4 rounded-2xl md:rounded-[23px] bg-[#72D6E6] text-[#246B8A] font-baloo text-xl md:text-2xl hover:bg-[#5bc0d0] transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+      {isSubmitted ? (
+        <p
+          aria-live="polite"
+          className="z-1 px-4 py-6 md:py-10 text-center font-baloo text-xl text-[#EFEFEF]"
         >
-          {isSubmitting ? "Submitting..." : "Submit"}
-        </button>
+          Thanks for expressing interest! We’ll reach out when applications for FullyHacks 2027
+          open.
+        </p>
+      ) : (
+        <form
+          onSubmit={handleSubmit}
+          className="w-full max-w-5xl z-1 flex flex-col gap-5 md:gap-6 px-4 md:px-6 py-6 md:py-10"
+          noValidate
+        >
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
+            <div className="flex flex-col gap-2">
+              <label htmlFor="application-firstName" className="font-baloo text-xl text-[#EFEFEF]">
+                First Name
+              </label>
+              <input
+                id="application-firstName"
+                type="text"
+                disabled={isSubmitting}
+                value={form.firstName}
+                onChange={(e) => updateField("firstName", e.target.value)}
+                placeholder="John"
+                className={errors.firstName ? INPUT_ERROR_CLASS : INPUT_CLASS}
+                style={INPUT_STYLE}
+              />
+              {errors.firstName && (
+                <span className="font-baloo text-sm text-red-400">{errors.firstName}</span>
+              )}
+            </div>
 
-        {isSubmitted && (
-          <p className="text-center font-baloo text-xl text-[#EFEFEF]">
-            Thanks for expressing interest! We’ll reach out when applications for FullyHacks 2027
-            open.
-          </p>
-        )}
-      </form>
+            <div className="flex flex-col gap-2">
+              <label htmlFor="application-lastName" className="font-baloo text-xl text-[#EFEFEF]">
+                Last Name
+              </label>
+              <input
+                id="application-lastName"
+                type="text"
+                disabled={isSubmitting}
+                value={form.lastName}
+                onChange={(e) => updateField("lastName", e.target.value)}
+                placeholder="Doe"
+                className={errors.lastName ? INPUT_ERROR_CLASS : INPUT_CLASS}
+                style={INPUT_STYLE}
+              />
+              {errors.lastName && (
+                <span className="font-baloo text-sm text-red-400">{errors.lastName}</span>
+              )}
+            </div>
+          </div>
+          <div className="flex flex-col gap-2">
+            <label htmlFor="application-email" className="font-baloo text-xl text-[#EFEFEF]">
+              Email
+            </label>
+            <input
+              id="application-email"
+              type="email"
+              disabled={isSubmitting}
+              value={form.email}
+              onChange={(e) => updateField("email", e.target.value.toLowerCase().trim())}
+              placeholder="johndoe@gmail.com"
+              className={errors.email ? INPUT_ERROR_CLASS : INPUT_CLASS}
+              style={INPUT_STYLE}
+            />
+            {errors.email && (
+              <span className="font-baloo text-sm text-red-400">{errors.email}</span>
+            )}
+          </div>
+
+          <button
+            type="submit"
+            disabled={isSubmitting}
+            className="mt-6 mx-auto px-10 md:px-16 py-3 md:py-4 rounded-2xl md:rounded-[23px] bg-[#72D6E6] text-[#246B8A] font-baloo text-xl md:text-2xl hover:bg-[#5bc0d0] transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+          >
+            {isSubmitting ? "Submitting..." : "Submit"}
+          </button>
+        </form>
+      )}
 
       <img
         src={Background}
