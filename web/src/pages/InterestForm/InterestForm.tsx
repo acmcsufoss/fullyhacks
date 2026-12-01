@@ -128,6 +128,7 @@ export function InterestForm() {
               <input
                 id="application-firstName"
                 type="text"
+                maxLength={100}
                 disabled={isSubmitting}
                 value={form.firstName}
                 onChange={(e) => updateField("firstName", e.target.value)}
