@@ -1,0 +1,20 @@
+{
+  "name": "functions",
+  "private": true,
+  "main": "lib/index.js",
+  "scripts": {
+    "build": "tsc",
+    "test": "tsc && node --test lib/*.test.js"
+  },
+  "dependencies": {
+    "firebase-admin": "^14.5.1",
+    "firebase-functions": "^7.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "typescript": "~7.0.2"
+  },
+  "engines": {
+    "node": "24"
+  }
+}
