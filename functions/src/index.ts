@@ -9,8 +9,8 @@ initializeApp();
 
 const resendApiKey = defineSecret("RESEND_API_KEY");
 
-// test sender only delivers to the resend account owner, switch to a fullyhacks.com address once the domain is verified
-const FROM = "FullyHacks <onboarding@resend.dev>";
+// fullyhacks.com has to stay verified in resend or every send fails
+const FROM = "FullyHacks <hello@fullyhacks.com>";
 const REPLY_TO = "fullyhacks@acmcsuf.com";
 const SUBJECT = "You're on the FullyHacks 2027 interest list";
 const TEXT = `Thanks for your interest in FullyHacks 2027! We'll email you as soon as applications open in early 2027.
