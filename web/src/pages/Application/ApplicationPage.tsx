@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { doc, setDoc, getDoc, serverTimestamp } from "firebase/firestore";
-import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
+import { ref, uploadBytes } from "firebase/storage";
 import { db, storage } from "../../firebase";
 import { useAuth } from "../../contexts/useAuth";
 import FullyHacksLogo from "../../assets/FullyHacksLogo.svg";
@@ -70,6 +70,7 @@ export function ApplicationPage() {
     const defaults = {
       firstName: "",
       lastName: "",
+      displayName: "",
       email: "",
       school: "",
       schoolOther: "",
@@ -264,13 +265,14 @@ export function ApplicationPage() {
     };
 
     try {
-      const resumeRef = ref(storage, `resumes/${user.uid}/resume.pdf`);
+      const resumePath = `resumes/${user.uid}/resume.pdf`;
+      const resumeRef = ref(storage, resumePath);
+
       await uploadBytes(resumeRef, resumeFile, { contentType: "application/pdf" });
-      const resumeUrl = await getDownloadURL(resumeRef);
 
       await setDoc(doc(db, "applications", user.uid), {
         ...finalForm,
-        resumeUrl,
+        resumePath: resumePath,
         status: "pending",
         userId: user.uid,
         displayName: user.displayName || `${form.firstName} ${form.lastName}`.trim(),
