@@ -4,6 +4,7 @@ import { collection, getDocs, doc, getDoc, updateDoc } from "firebase/firestore"
 import { db } from "../../firebase";
 import { useAuth } from "../../contexts/useAuth";
 import FullyHacksLogo from "../../assets/FullyHacksLogo.svg";
+import { getResumeUrl } from "../../utils/resume";
 
 interface AppData {
   userId: string;
@@ -31,7 +32,7 @@ interface AppData {
   agreeTerms?: boolean;
   githubUrl?: string;
   linkedinUrl?: string;
-  resumeUrl?: string;
+  resumePath?: string;
   whyJoin?: string;
   mlhCodeOfConduct?: boolean;
   mlhPrivacy?: boolean;
@@ -381,7 +382,7 @@ function StatsView({ applications }: { applications: AppData[] }) {
   const maxYear = Math.max(...gradYears.map((d) => d.value), 1);
   const maxCountry = topCountries[0]?.value ?? 1;
 
-  const resumeCount = applications.filter((a) => a.resumeUrl).length;
+  const resumeCount = applications.filter((a) => a.resumePath).length;
   const linkedinCount = applications.filter((a) => a.linkedinUrl).length;
   const adultCount = applications.filter((a) => a.isAdult).length;
 
@@ -458,6 +459,24 @@ function ApplicantCard({
   const name = getDisplayName(app);
   const email = getEmail(app);
 
+  const handleViewResume = async (resumePath: string | undefined) => {
+    if (!resumePath) {
+      console.error("No resume path found for this applicant.");
+      return;
+    }
+
+    const newTab = window.open("", "_blank");
+    if (!newTab) return;
+
+    try {
+      newTab.location.href = await getResumeUrl(resumePath);
+
+    } catch (error) {
+      console.error("Unable to retrieve resume:", error);
+      newTab.close();
+    }
+  };
+
   return (
     <div
       className="rounded-2xl overflow-hidden"
@@ -488,16 +507,22 @@ function ApplicantCard({
         <div className="flex flex-col items-end gap-2 flex-shrink-0">
           <span className="font-baloo text-slate-300 text-xs">{formatDate(app)}</span>
           <div className="flex gap-2">
-            {app.resumeUrl && (
-              <a
-                href={app.resumeUrl}
-                target="_blank"
-                rel="noreferrer"
+            {app.resumePath && (
+              // <a
+              //   href={app.resumeUrl}
+              //   target="_blank"
+              //   rel="noreferrer"
+              //   className="font-baloo text-xs px-3 py-1 rounded-xl bg-[#72D6E6]/20 text-[#72D6E6] border border-[#72D6E6]/40 hover:bg-[#72D6E6]/30 transition-colors"
+              //   onClick={(e) => e.stopPropagation()}
+              // >
+              //   Resume ↗
+              // </a>
+              <button
+                onClick={() => handleViewResume(app.resumePath)}
                 className="font-baloo text-xs px-3 py-1 rounded-xl bg-[#72D6E6]/20 text-[#72D6E6] border border-[#72D6E6]/40 hover:bg-[#72D6E6]/30 transition-colors"
-                onClick={(e) => e.stopPropagation()}
               >
                 Resume ↗
-              </a>
+              </button>
             )}
             <button
               onClick={onToggle}
