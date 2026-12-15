@@ -38,7 +38,7 @@ export function AboutUs() {
             student-run hackathon. <br />
             We plan to host 400 <br />
             students for a 24-hour <br />
-            coding event in April 2026.
+            coding event in April 2027.
           </h2>
 
           <img
