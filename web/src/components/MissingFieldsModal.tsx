@@ -133,7 +133,7 @@ export function MissingFieldsModal({ missingFields, uid, onComplete }: MissingFi
     }
 
     if (agreementFields.includes("isAdult") && !boolValues["isAdult"])
-      errs["isAdult"] = "You must be 18 or older by March 20th, 2076.";
+      errs["isAdult"] = "You must be 18 or older by March 20th, 2027.";
     if (agreementFields.includes("agreeTerms") && !boolValues["agreeTerms"])
       errs["agreeTerms"] = "You must agree to the FullyHacks event terms.";
     if (agreementFields.includes("mlhCodeOfConduct") && !boolValues["mlhCodeOfConduct"])
