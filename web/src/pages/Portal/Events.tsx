@@ -237,7 +237,7 @@ export function Events() {
       <div className="flex flex-col gap-2">
         <h1 className="font-nemo text-4xl md:text-6xl lg:text-7xl text-[#BEF3FC]">schedule</h1>
         <p className="font-baloo text-sm md:text-base text-[#EFEFEF]/60">
-          April 18–19, 2026 · Cal State Fullerton
+          March 20=21, 2027 · Cal State Fullerton
         </p>
       </div>
 

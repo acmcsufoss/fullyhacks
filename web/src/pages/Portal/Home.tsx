@@ -73,7 +73,7 @@ export function Home({ uid, firstName, lastName }: HomeProps) {
               Congratulations!
             </h2>
             <p className="font-baloo text-sm md:text-base text-[#EFEFEF]/80">
-              You have been accepted to FullyHacks 2026! This is your hacker portal. Check back here
+              You have been accepted to FullyHacks 2027! This is your hacker portal. Check back here
               for all event info, your QR code, and more.
             </p>
           </div>
