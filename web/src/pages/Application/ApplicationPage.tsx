@@ -101,7 +101,7 @@ export function ApplicationPage() {
         return { ...defaults, ...parsed.form };
       }
       // eslint-disable-next-line no-empty
-    } catch { }
+    } catch {}
     return defaults;
   });
 
@@ -110,7 +110,7 @@ export function ApplicationPage() {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) return JSON.parse(saved).isSchoolOther ?? false;
       // eslint-disable-next-line no-empty
-    } catch { }
+    } catch {}
     return false;
   });
   const [isMajorOther, setIsMajorOther] = useState(() => {
@@ -118,7 +118,7 @@ export function ApplicationPage() {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) return JSON.parse(saved).isMajorOther ?? false;
       // eslint-disable-next-line no-empty
-    } catch { }
+    } catch {}
     return false;
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -131,7 +131,7 @@ export function ApplicationPage() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({ form, isSchoolOther, isMajorOther }));
       // eslint-disable-next-line no-empty
-    } catch { }
+    } catch {}
   }, [form, isSchoolOther, isMajorOther]);
 
   const handleResumeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -665,8 +665,9 @@ export function ApplicationPage() {
             className={`${errors.whyJoin ? INPUT_ERROR_CLASS : INPUT_CLASS} resize-none`}
           />
           <span
-            className={`font-baloo text-sm self-end ${wordCount >= 90 ? "text-[#FED220]" : "text-[#EFEFEF]/60"
-              }`}
+            className={`font-baloo text-sm self-end ${
+              wordCount >= 90 ? "text-[#FED220]" : "text-[#EFEFEF]/60"
+            }`}
           >
             {wordCount}/100 words
           </span>
@@ -682,12 +683,13 @@ export function ApplicationPage() {
           <button
             type="button"
             onClick={() => resumeInputRef.current?.click()}
-            className={`w-full px-4 py-3 md:px-6 md:py-5 rounded-[16px] md:rounded-[23px] text-left font-baloo text-base md:text-lg transition-colors cursor-pointer ${resumeError
+            className={`w-full px-4 py-3 md:px-6 md:py-5 rounded-[16px] md:rounded-[23px] text-left font-baloo text-base md:text-lg transition-colors cursor-pointer ${
+              resumeError
                 ? "bg-[#072010] border-2 border-red-400 text-red-400"
                 : resumeFile
                   ? "bg-[#072010] border-2 border-[#72D6E6] text-[#72D6E6]"
                   : "bg-[#070710] border-4 md:border-[7px] border-[#D9D9D9] text-[#EFEFEF]/50"
-              }`}
+            }`}
           >
             {resumeFile ? `✓ ${resumeFile.name}` : "Click to upload resume..."}
           </button>
