@@ -88,7 +88,7 @@ export function Footer() {
 
       <div className="bottom-0 w-full pt-[1rem] md:pt-6 lg:pt-8 text-center mb-[10px] lg:mb-[100px]">
         <p className="text-[0.5rem] md:text-[0.725rem] lg:text-[1rem] text-white">
-          © 2026 FullyHacks. All Rights Reserved.
+          © 2027 FullyHacks. All Rights Reserved.
         </p>
       </div>
     </div>

@@ -236,7 +236,7 @@ export function ApplicationPage() {
 
     if (!form.shirtSize) errs.shirtSize = "Please select a shirt size";
 
-    if (!form.isAdult) errs.isAdult = "You must be 18 or older by April 18th, 2026";
+    if (!form.isAdult) errs.isAdult = "You must be 18 or older by March 20th, 2027";
     if (!form.agreeTerms) errs.agreeTerms = "You must agree to the FullyHacks event terms";
     if (!form.mlhCodeOfConduct) errs.mlhCodeOfConduct = "You must agree to the MLH Code of Conduct";
     if (!form.mlhPrivacy) errs.mlhPrivacy = "You must agree to share information with MLH";
