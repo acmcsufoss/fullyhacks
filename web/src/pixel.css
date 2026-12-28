@@ -77,6 +77,16 @@
   }
 }
 
+/* section backgrounds: 2560px wide from 1280px up, both sides crop evenly on smaller screens */
+.section-art {
+  position: relative;
+  left: 50%;
+  width: calc(256 * var(--art-px));
+  max-width: none;
+  translate: -50%;
+  image-rendering: pixelated;
+}
+
 .sprite {
   width: calc(var(--sprite-width) * var(--art-px));
   height: calc(var(--sprite-height) * var(--art-px));
