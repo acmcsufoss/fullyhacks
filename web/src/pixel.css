@@ -1,0 +1,98 @@
+/* 2027 styles, 2026 is still in index.css */
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  --font-cinzel: "Cinzel", serif; /* headings */
+  --font-pixelify: "Pixelify Sans", sans-serif; /* body text */
+
+  /* same names as figma */
+  --color-pixel-outline: #1b2a30;
+  --color-pixel-leaf0: #24403d;
+  --color-pixel-leaf1: #345a49;
+  --color-pixel-leaf2: #4f7552;
+  --color-pixel-leaf3: #7a9660;
+  --color-pixel-leaf4: #a9b978;
+  --color-pixel-stone0: #4a4558;
+  --color-pixel-stone1: #6e6670;
+  --color-pixel-stone2: #9a8f86;
+  --color-pixel-stone3: #c9b99a;
+  --color-pixel-stone4: #eadbb4;
+  --color-pixel-wood0: #3f2a2b;
+  --color-pixel-wood1: #6a4535;
+  --color-pixel-wood2: #96653f;
+  --color-pixel-wood3: #c08b55;
+  --color-pixel-wood4: #ddb07a;
+  --color-pixel-red0: #4e2030;
+  --color-pixel-red1: #7c3240;
+  --color-pixel-red2: #a84a48;
+  --color-pixel-red3: #cf7458;
+  --color-pixel-gold0: #7e5326;
+  --color-pixel-gold1: #c08a2e;
+  --color-pixel-gold2: #ebbe52;
+  --color-pixel-gold3: #f7e08e;
+  --color-pixel-blue0: #2c4767;
+  --color-pixel-blue1: #3a5f80;
+  --color-pixel-blue2: #4d7f98;
+  --color-pixel-blue3: #6e9da9;
+  --color-pixel-blue4: #9cc0bc;
+  --color-pixel-pink1: #b85a73;
+  --color-pixel-pink2: #e08a95;
+  --color-pixel-violet1: #7a66a0;
+  --color-pixel-violet2: #a894c8;
+  --color-pixel-white: #f7f1de;
+  --color-pixel-cloud0: #a9bab4;
+  --color-pixel-cloud1: #d9e2d7;
+}
+
+@font-face {
+  font-family: "Cinzel";
+  src: url("./assets/fonts/Cinzel-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Pixelify Sans";
+  src: url("./assets/fonts/PixelifySans-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Pixelify Sans";
+  src: url("./assets/fonts/PixelifySans-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+/* size of one art pixel, keep it a whole number */
+:root {
+  --art-px: 5px;
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --art-px: 10px;
+  }
+}
+
+.sprite {
+  width: calc(var(--sprite-width) * var(--art-px));
+  height: calc(var(--sprite-height) * var(--art-px));
+  background-size: calc(var(--sprite-width) * var(--sprite-frames) * var(--art-px)) 100%;
+  image-rendering: pixelated;
+  animation: sprite-play var(--sprite-duration) steps(var(--sprite-frames)) infinite;
+}
+
+@keyframes sprite-play {
+  to {
+    background-position-x: calc(var(--sprite-width) * var(--sprite-frames) * var(--art-px) * -1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sprite {
+    animation: none;
+  }
+}

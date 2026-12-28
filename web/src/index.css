@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./pixel.css";
 
 @theme {
   /* ============================================
@@ -396,16 +397,6 @@ body,
 
   height: fit-content;
   overflow-x: hidden;
-}
-
-.landing-page {
-  min-height: 10000px;
-}
-
-@media (max-width: 786px) {
-  .landing-page {
-    min-height: 5000px;
-  }
 }
 
 body {
