@@ -1,0 +1,14 @@
+<svg width="1900" height="1100" viewBox="0 0 1900 1100" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g style="mix-blend-mode:screen">
+<ellipse cx="950" cy="550" rx="950" ry="550" fill="url(#paint0_radial_6478_61069)"/>
+</g>
+<defs>
+<radialGradient id="paint0_radial_6478_61069" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(950 550) scale(950 550)">
+<stop stop-color="#FFE2A8" stop-opacity="0.16"/>
+<stop offset="0.3" stop-color="#FFE2A8" stop-opacity="0.1152"/>
+<stop offset="0.6" stop-color="#FFE2A8" stop-opacity="0.0512"/>
+<stop offset="0.82" stop-color="#FFE2A8" stop-opacity="0.016"/>
+<stop offset="1" stop-color="#FFE2A8" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>
