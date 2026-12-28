@@ -1,13 +1,18 @@
 import Background from "../../assets/LandingPage/Teams/Background.png";
+import BackgroundMobile from "../../assets/LandingPage/Teams/BackgroundMobile.png";
+import BackgroundMobileNight from "../../assets/LandingPage/Teams/BackgroundMobileNight.png";
 import BackgroundNight from "../../assets/LandingPage/Teams/BackgroundNight.png";
-import { useTheme } from "../../lib/theme";
+import { SectionArt } from "../../components/SectionArt";
 
 export function Teams() {
-  const { theme } = useTheme();
-
   return (
     <div className="relative w-full">
-      <img src={theme === "dark" ? BackgroundNight : Background} alt="" className="section-art" />
+      <SectionArt
+        day={Background}
+        night={BackgroundNight}
+        mobileDay={BackgroundMobile}
+        mobileNight={BackgroundMobileNight}
+      />
       <div className="absolute top-0 bg-black p-2">Teams</div>
     </div>
   );

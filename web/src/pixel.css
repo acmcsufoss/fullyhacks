@@ -66,9 +66,9 @@
   font-display: swap;
 }
 
-/* size of one art pixel, keep it a whole number */
+/* size of one art pixel. mobile art is 78 of them wide (5px on a 390px phone) and scales with the screen */
 :root {
-  --art-px: 5px;
+  --art-px: calc(100vw / 78);
 }
 
 @media (min-width: 1280px) {
@@ -77,14 +77,20 @@
   }
 }
 
-/* section backgrounds: 2560px wide from 1280px up, both sides crop evenly on smaller screens */
+/* section backgrounds: fit the screen on mobile, 2560px wide from 1280px up with both sides cropped evenly */
 .section-art {
-  position: relative;
-  left: 50%;
-  width: calc(256 * var(--art-px));
-  max-width: none;
-  translate: -50%;
+  width: 100%;
   image-rendering: pixelated;
+}
+
+@media (min-width: 1280px) {
+  .section-art {
+    position: relative;
+    left: 50%;
+    width: calc(256 * var(--art-px));
+    max-width: none;
+    translate: -50%;
+  }
 }
 
 .sprite {
