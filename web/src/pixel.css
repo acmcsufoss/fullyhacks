@@ -112,3 +112,161 @@
     animation: none;
   }
 }
+
+/* overlay pieces. mobile coords are measured on a 390px screen, desktop coords on the 2560px wide art */
+.hero-piece {
+  position: absolute;
+  left: calc(var(--mx, 0) / 5 * var(--art-px));
+  top: calc(var(--my, 0) / 5 * var(--art-px));
+  width: calc(var(--mw, 0) / 5 * var(--art-px));
+  pointer-events: none;
+}
+
+@media (min-width: 1280px) {
+  .hero-piece {
+    left: calc(50% + (var(--dx, 1280) - 1280) / 10 * var(--art-px));
+    top: calc(var(--dy, 0) / 10 * var(--art-px));
+    width: calc(var(--dw, 0) / 10 * var(--art-px));
+  }
+}
+
+/* label centered on its sign. lives inside a .hero-piece */
+.hero-text {
+  position: absolute;
+  left: var(--tx, 50%);
+  top: calc(var(--mty, 0) / 5 * var(--art-px));
+  translate: -50% -50%;
+  font-size: calc(var(--mts, 16) / 5 * var(--art-px));
+  line-height: 1;
+  white-space: nowrap;
+  text-align: center;
+}
+
+@media (min-width: 1280px) {
+  .hero-text {
+    top: calc(var(--dty, 0) / 10 * var(--art-px));
+    font-size: calc(var(--dts, 16) / 10 * var(--art-px));
+  }
+}
+
+/* clickable signs. moves with transform so it never fights .hero-text over translate */
+.pixel-button {
+  pointer-events: auto;
+  transition:
+    transform 120ms,
+    filter 120ms;
+}
+
+/* up 1 art px, 1 art px dark shadow below */
+.pixel-button:hover {
+  transform: translateY(calc(-1 * var(--art-px)));
+  filter: drop-shadow(0 var(--art-px) 0 rgba(27, 42, 48, 0.6));
+}
+
+/* down 1 art px, no darkening */
+.pixel-button:active {
+  transform: translateY(var(--art-px));
+  filter: none;
+}
+
+.pixel-button:active::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 var(--art-px) 0 rgba(27, 42, 48, 0.35);
+}
+
+.pixel-button:focus-visible {
+  outline: 3px solid var(--color-pixel-gold3);
+  outline-offset: 2px;
+}
+
+/* dragon wings: 4 phases of 160ms, hard swaps. wings-down is the frame left showing when animation is off */
+.dragon-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+}
+
+.dragon-frame-up {
+  animation: dragon-up 640ms step-end infinite;
+}
+
+.dragon-frame-mid {
+  animation: dragon-mid 640ms step-end infinite;
+}
+
+.dragon-frame-down {
+  opacity: 1;
+  animation: dragon-down 640ms step-end infinite;
+}
+
+@keyframes dragon-up {
+  0% {
+    opacity: 1;
+  }
+  25% {
+    opacity: 0;
+  }
+}
+
+@keyframes dragon-mid {
+  0% {
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+  75% {
+    opacity: 1;
+  }
+}
+
+@keyframes dragon-down {
+  0% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 0;
+  }
+}
+
+/* clouds slide sideways in whole art px. step count matches the distance so one step is one pixel */
+.cloud-drift {
+  animation: cloud-drift var(--cloud-duration, 16s) steps(var(--cloud-steps, 24)) infinite alternate;
+}
+
+@keyframes cloud-drift {
+  to {
+    translate: calc(var(--cloud-distance, 24) * var(--art-px)) 0;
+  }
+}
+
+/* background day/night cross-fade */
+.hero-fade {
+  transition: opacity 2s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* the wings-down frame stays visible from its own opacity */
+  .dragon-frame-up,
+  .dragon-frame-mid,
+  .dragon-frame-down {
+    animation: none;
+  }
+
+  .cloud-drift {
+    animation: none;
+  }
+
+  .hero-fade {
+    transition: none;
+  }
+}
