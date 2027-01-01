@@ -20,9 +20,9 @@ interface SponsorBannerProps {
 }
 
 export function SponsorBanner({ slot }: SponsorBannerProps) {
-  const [ref, seen] = useSeenOnce<HTMLDivElement>();
+  const [bannerRef, bannerSeen] = useSeenOnce<HTMLDivElement>();
+  const [ribbonRef, ribbonSeen] = useSeenOnce<HTMLDivElement>();
   const [swaying, setSwaying] = useState(false);
-  const rise = seen ? "rise-in is-seen" : "rise-in";
 
   const banner = (
     <div
@@ -42,14 +42,14 @@ export function SponsorBanner({ slot }: SponsorBannerProps) {
 
   return (
     <>
-      {/* this box never moves: it is what gets observed and hovered */}
+      {/* the outer boxes never move: they are what gets observed and hovered */}
       <div
-        ref={ref}
+        ref={bannerRef}
         className="hero-piece banner-hover"
         style={cssVars(slot.banner)}
         onPointerEnter={(event) => event.pointerType === "mouse" && setSwaying(true)}
       >
-        <div className={rise}>
+        <div className={bannerSeen ? "rise-in is-seen" : "rise-in"}>
           {slot.url ? (
             <a
               href={slot.url}
@@ -65,8 +65,8 @@ export function SponsorBanner({ slot }: SponsorBannerProps) {
           )}
         </div>
       </div>
-      <div className="hero-piece" style={cssVars(slot.ribbon)}>
-        <div className={rise}>
+      <div ref={ribbonRef} className="hero-piece" style={cssVars(slot.ribbon)}>
+        <div className={ribbonSeen ? "rise-in is-seen" : "rise-in"}>
           <img src={NameRibbon} alt="" className="block w-full" />
           <p
             className="hero-text font-cinzel font-bold text-black"
