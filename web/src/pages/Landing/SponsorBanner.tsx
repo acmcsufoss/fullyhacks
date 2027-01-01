@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 import BronzeBanner from "../../assets/LandingPage/Sponsors/BronzeBanner.svg";
 import GoldBanner from "../../assets/LandingPage/Sponsors/GoldBanner.svg";
 import InKindBanner from "../../assets/LandingPage/Sponsors/InKindBanner.svg";
@@ -19,10 +21,14 @@ interface SponsorBannerProps {
 
 export function SponsorBanner({ slot }: SponsorBannerProps) {
   const [ref, seen] = useSeenOnce<HTMLDivElement>();
+  const [swaying, setSwaying] = useState(false);
   const rise = seen ? "rise-in is-seen" : "rise-in";
 
   const banner = (
-    <div className="banner-sway relative">
+    <div
+      className={swaying ? "banner-sway is-swaying relative" : "banner-sway relative"}
+      onAnimationEnd={() => setSwaying(false)}
+    >
       <img src={banners[slot.tier]} alt="" className="block w-full" />
       {slot.logo && (
         <img
@@ -37,7 +43,12 @@ export function SponsorBanner({ slot }: SponsorBannerProps) {
   return (
     <>
       {/* this box never moves: it is what gets observed and hovered */}
-      <div ref={ref} className="hero-piece banner-hover" style={cssVars(slot.banner)}>
+      <div
+        ref={ref}
+        className="hero-piece banner-hover"
+        style={cssVars(slot.banner)}
+        onPointerEnter={(event) => event.pointerType === "mouse" && setSwaying(true)}
+      >
         <div className={rise}>
           {slot.url ? (
             <a
