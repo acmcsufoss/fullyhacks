@@ -49,21 +49,21 @@
   font-family: "Cinzel";
   src: url("./assets/fonts/Cinzel-Bold.woff2") format("woff2");
   font-weight: 700;
-  font-display: swap;
+  font-display: block;
 }
 
 @font-face {
   font-family: "Pixelify Sans";
   src: url("./assets/fonts/PixelifySans-Regular.woff2") format("woff2");
   font-weight: 400;
-  font-display: swap;
+  font-display: block;
 }
 
 @font-face {
   font-family: "Pixelify Sans";
   src: url("./assets/fonts/PixelifySans-SemiBold.woff2") format("woff2");
   font-weight: 600;
-  font-display: swap;
+  font-display: block;
 }
 
 /* size of one art pixel. mobile art is 78 of them wide (5px on a 390px phone) and scales with the screen */

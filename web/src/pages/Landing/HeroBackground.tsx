@@ -15,19 +15,23 @@ export function HeroBackground({ hour }: HeroBackgroundProps) {
   return (
     <>
       <picture>
-        <source media="(min-width: 1280px)" srcSet={Background} />
+        <source media="(min-width: 1280px)" srcSet={Background} width={2560} height={2270} />
         <img
           src={BackgroundMobile}
           alt=""
+          width={390}
+          height={1140}
           className="section-art pointer-events-none select-none"
         />
       </picture>
       <div className="absolute inset-0">
         <picture>
-          <source media="(min-width: 1280px)" srcSet={BackgroundNight} />
+          <source media="(min-width: 1280px)" srcSet={BackgroundNight} width={2560} height={2270} />
           <img
             src={BackgroundMobileNight}
             alt=""
+            width={390}
+            height={1140}
             className="section-art hero-fade pointer-events-none select-none"
             style={{ opacity: night ? 1 : 0 }}
           />
