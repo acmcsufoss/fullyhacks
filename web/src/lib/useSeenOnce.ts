@@ -28,22 +28,25 @@ export function useSeenOnce<T extends Element>(): [RefObject<T | null>, boolean]
           element.compareDocumentPosition(image) & ABOVE_OR_INSIDE,
       ),
     );
+    const release = (image: HTMLImageElement) => {
+      image.removeEventListener("load", settle);
+      image.removeEventListener("error", settle);
+    };
     const settle = (event: Event) => {
-      pending.delete(event.target as HTMLImageElement);
+      const image = event.target as HTMLImageElement;
+      release(image);
+      pending.delete(image);
       if (pending.size === 0) observer.observe(element);
     };
     pending.forEach((image) => {
-      image.addEventListener("load", settle, { once: true });
-      image.addEventListener("error", settle, { once: true });
+      image.addEventListener("load", settle);
+      image.addEventListener("error", settle);
     });
     if (pending.size === 0) observer.observe(element);
 
     return () => {
       observer.disconnect();
-      pending.forEach((image) => {
-        image.removeEventListener("load", settle);
-        image.removeEventListener("error", settle);
-      });
+      pending.forEach(release);
     };
   }, []);
 
