@@ -1,6 +1,7 @@
 /* 2027 styles, 2026 is still in index.css */
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+@custom-variant desktop (@media (min-aspect-ratio: 1/1));
 
 @theme {
   --font-cinzel: "Cinzel", serif; /* headings */
@@ -66,24 +67,31 @@
   font-display: block;
 }
 
-/* size of one art pixel. mobile art is 78 of them wide (5px on a 390px phone) and scales with the screen */
+/* one art pixel follows the window width, so browser zoom leaves the scenery alone */
 :root {
   --art-px: calc(100vw / 78);
+  --content-px: var(--art-px);
 }
 
-@media (min-width: 1280px) {
+@media (min-aspect-ratio: 1/1) {
   :root {
-    --art-px: 10px;
+    --art-px: calc(100vw / 192);
+    --content-px: min(6px + 100vw / 480, 100vw / 112);
   }
 }
 
-/* section backgrounds: fit the screen on mobile, 2560px wide from 1280px up with both sides cropped evenly */
+/* signs and buttons grow with zoom, capped so the title ribbon stays inside the window */
+.hero-content {
+  --art-px: var(--content-px);
+}
+
+/* section backgrounds: fit the screen in portrait, a third wider than the window in landscape with both sides cropped evenly */
 .section-art {
   width: 100%;
   image-rendering: pixelated;
 }
 
-@media (min-width: 1280px) {
+@media (min-aspect-ratio: 1/1) {
   .section-art {
     position: relative;
     left: 50%;
@@ -113,7 +121,7 @@
   }
 }
 
-/* overlay pieces. mobile coords are measured on a 390px screen, desktop coords on the 2560px wide art */
+/* overlay pieces. mobile coords from the 390px phone design, desktop coords from the 2560px art design */
 .hero-piece {
   position: absolute;
   left: calc(var(--mx, 0) / 5 * var(--art-px));
@@ -122,7 +130,7 @@
   pointer-events: none;
 }
 
-@media (min-width: 1280px) {
+@media (min-aspect-ratio: 1/1) {
   .hero-piece {
     left: calc(50% + (var(--dx, 1280) - 1280) / 10 * var(--art-px));
     top: calc(var(--dy, 0) / 10 * var(--art-px));
@@ -142,7 +150,7 @@
   text-align: center;
 }
 
-@media (min-width: 1280px) {
+@media (min-aspect-ratio: 1/1) {
   .hero-text {
     top: calc(var(--dty, 0) / 10 * var(--art-px));
     font-size: calc(var(--dts, 16) / 10 * var(--art-px));
