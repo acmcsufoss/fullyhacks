@@ -7,14 +7,14 @@ interface SectionArtProps {
   mobileNight: string;
 }
 
-// a section's background, uses the mobile art under 1280px
+// a section's background, uses the mobile art in portrait windows
 export function SectionArt({ day, night, mobileDay, mobileNight }: SectionArtProps) {
   const { theme } = useTheme();
   const dark = theme === "dark";
 
   return (
     <picture>
-      <source media="(min-width: 1280px)" srcSet={dark ? night : day} />
+      <source media="(min-aspect-ratio: 1/1)" srcSet={dark ? night : day} />
       <img src={dark ? mobileNight : mobileDay} alt="" className="section-art" />
     </picture>
   );
