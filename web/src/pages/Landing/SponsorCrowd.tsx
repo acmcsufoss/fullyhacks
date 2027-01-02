@@ -4,14 +4,14 @@ import Crowd from "../../assets/LandingPage/Sponsors/Crowd.png";
 import CrowdNight from "../../assets/LandingPage/Sponsors/CrowdNight.png";
 import { useTheme } from "../../lib/theme";
 
-const desktop = window.matchMedia("(min-width: 1280px)");
+const desktop = window.matchMedia("(min-aspect-ratio: 1/1)");
 
 function subscribe(listener: () => void) {
   desktop.addEventListener("change", listener);
   return () => desktop.removeEventListener("change", listener);
 }
 
-// desktop only. not rendered under 1280px so phones never download it
+// desktop art only, same rule as .section-art. not rendered in portrait so phones never download it
 export function SponsorCrowd() {
   const { theme } = useTheme();
   const isDesktop = useSyncExternalStore(subscribe, () => desktop.matches);
