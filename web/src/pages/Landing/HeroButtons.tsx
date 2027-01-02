@@ -8,7 +8,7 @@ export function HeroButtons() {
     <>
       <Link
         to="/apply"
-        className="hero-piece pixel-button"
+        className="hero-piece hero-content pixel-button"
         style={
           {
             "--dx": 870,
@@ -30,7 +30,7 @@ export function HeroButtons() {
       </Link>
       <a
         href="mailto:fullyhacks@acmcsuf.com"
-        className="hero-piece pixel-button"
+        className="hero-piece hero-content pixel-button"
         style={
           {
             "--dx": 1300,

@@ -10,7 +10,7 @@ export function HeroSign() {
   return (
     <>
       <div
-        className="hero-piece"
+        className="hero-piece hero-content"
         style={
           {
             "--dx": 755,
@@ -31,7 +31,7 @@ export function HeroSign() {
         </h1>
       </div>
       <div
-        className="hero-piece"
+        className="hero-piece hero-content"
         style={
           {
             "--dx": 870,
