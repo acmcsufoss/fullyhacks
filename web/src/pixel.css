@@ -278,3 +278,80 @@
     transition: none;
   }
 }
+
+/* sponsors: signs and banners rise in once. .is-seen is added when 20% of the piece is in view */
+.rise-in {
+  opacity: 0;
+  translate: 0 calc(3 * var(--art-px));
+}
+
+.rise-in.is-seen {
+  opacity: 1;
+  translate: none;
+  animation: rise-in 320ms step-end;
+}
+
+/* 4 frames of 80ms, hard steps */
+@keyframes rise-in {
+  0% {
+    opacity: 0;
+    translate: 0 calc(3 * var(--art-px));
+  }
+  25% {
+    opacity: 0.333;
+    translate: 0 calc(2 * var(--art-px));
+  }
+  50% {
+    opacity: 0.667;
+    translate: 0 var(--art-px);
+  }
+  75% {
+    opacity: 1;
+    translate: none;
+  }
+}
+
+/* the hover box stays still so the banner cannot slide out from under the pointer */
+.banner-hover {
+  pointer-events: auto;
+}
+
+.banner-hover a:focus-visible {
+  outline: 3px solid var(--color-pixel-gold3);
+  outline-offset: 2px;
+}
+
+/* one cycle of 4 frames at 500ms, hard steps. a started cycle finishes even if the pointer leaves */
+@media (hover: hover) {
+  .banner-sway.is-swaying {
+    animation: banner-sway 2s step-end;
+  }
+}
+
+@keyframes banner-sway {
+  0% {
+    translate: calc(2 * var(--art-px)) 0;
+  }
+  25% {
+    translate: none;
+  }
+  50% {
+    translate: calc(-2 * var(--art-px)) 0;
+  }
+  75% {
+    translate: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise-in,
+  .rise-in.is-seen {
+    opacity: 1;
+    translate: none;
+    animation: none;
+  }
+
+  .banner-sway.is-swaying {
+    animation: none;
+  }
+}
